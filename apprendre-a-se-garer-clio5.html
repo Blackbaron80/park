@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apprendre à se garer · Renault Clio 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4EFE6; --card:#FFFFFF; --ink:#23252B; --ink-2:#5C5F68; --ink-3:#8B8E97;
+    --amber:#D9670F; --amber-soft:#FBEBDC; --line:#E7E1D5; --asphalt:#2F3138;
+    --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 56px}
+  header{margin-bottom:22px}
+  .eyebrow{font-family:var(--display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--amber)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,5vw,38px);margin:6px 0 4px;letter-spacing:-.02em}
+  .sub{color:var(--ink-2);font-size:15px;max-width:62ch}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}
+  .tab{font-family:var(--display);font-weight:500;font-size:14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink-2);padding:10px 16px;border-radius:999px;transition:.18s}
+  .tab:hover{border-color:var(--amber);color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tab:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .stage{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:780px){.stage{grid-template-columns:1.45fr 1fr;align-items:start}}
+  .scene{background:var(--asphalt);border-radius:18px;padding:14px;box-shadow:0 18px 40px -28px rgba(0,0,0,.5)}
+  .scene svg{display:block;width:100%;height:auto;border-radius:10px}
+  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+  .btn{font-family:var(--display);font-weight:500;font-size:13.5px;cursor:pointer;border:none;border-radius:10px;padding:9px 14px;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+  .btn-play{background:var(--amber);color:#fff}
+  .btn-play:hover{filter:brightness(1.06)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#EDEDEA}
+  .btn-ghost:hover{background:rgba(255,255,255,.18)}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .dots{display:flex;gap:7px;margin-left:auto;align-items:center}
+  .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28)}
+  .dot.on{background:var(--amber);transform:scale(1.25)}
+  .panel h2{font-family:var(--display);font-weight:600;font-size:18px;margin:0 0 4px}
+  .panel .hint{color:var(--ink-2);font-size:13.5px;margin:0 0 14px}
+  .step{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 13px 13px;margin-bottom:10px;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:12px;transition:.16s}
+  .step:hover{border-color:var(--amber)}
+  .step:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .step.active{border-color:var(--amber);background:var(--amber-soft);box-shadow:0 8px 22px -18px rgba(217,103,15,.9)}
+  .num{font-family:var(--display);font-weight:700;font-size:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff}
+  .step.active .num{background:var(--amber)}
+  .step h3{font-family:var(--display);font-weight:600;font-size:15px;margin:3px 0 3px}
+  .step p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .wheel{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-family:var(--display);font-weight:500;font-size:12px;color:var(--amber);background:#fff;border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+  .step.active .wheel{border-color:#F0C79C}
+  footer{margin-top:26px;color:var(--ink-3);font-size:12.5px;text-align:center}
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Permis B · Renault Clio 5</div>
+    <h1>Apprendre à se garer, étape par étape</h1>
+    <p class="sub">Choisis une manœuvre, puis lance l'animation ou clique sur chaque étape. La trajectoire en pointillé montre le chemin de la voiture ; le contour orange, la place visée.</p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Type de stationnement"></nav>
+
+  <div class="stage">
+    <section class="scene" aria-label="Schéma animé de la manœuvre">
+      <svg id="svg" viewBox="0 0 600 380" role="img" aria-describedby="svgdesc"></svg>
+      <p id="svgdesc" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+      <div class="controls">
+        <button class="btn btn-play" id="play">▶ Lancer l'animation</button>
+        <button class="btn btn-ghost" id="prev">◀ Précédent</button>
+        <button class="btn btn-ghost" id="next">Suivant ▶</button>
+        <button class="btn btn-ghost" id="reset">↺ Recommencer</button>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Étapes de la manœuvre">
+      <h2 id="m-name"></h2>
+      <p class="hint" id="m-hint"></p>
+      <div id="steps"></div>
+    </section>
+  </div>
+
+  <footer>Cale tes repères une fois sur un parking vide, siège toujours réglé pareil — ensuite ils restent valables à chaque fois.</footer>
+</div>
+
+<script>
+const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function carInner(body,stroke,glass){
+  return `
+   <rect x="-60" y="-24" width="120" height="48" rx="13" fill="${body}" stroke="${stroke}" stroke-width="2"/>
+   <rect x="6" y="-17" width="26" height="34" rx="6" fill="${glass}"/>
+   <rect x="-32" y="-15" width="16" height="30" rx="5" fill="${glass}" opacity="0.65"/>
+   <rect x="50" y="-16" width="6" height="9" rx="2" fill="#FFF6E4"/>
+   <rect x="50" y="7" width="6" height="9" rx="2" fill="#FFF6E4"/>
+   <rect x="-56" y="-15" width="4" height="8" rx="2" fill="#E14B36"/>
+   <rect x="-56" y="7" width="4" height="8" rx="2" fill="#E14B36"/>`;
+}
+
+function smoothPath(pts){
+  if(pts.length<2) return '';
+  let d=`M ${pts[0].x} ${pts[0].y}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||pts[i+1];
+    const c1x=p1.x+(p2.x-p0.x)/6, c1y=p1.y+(p2.y-p0.y)/6;
+    const c2x=p2.x-(p3.x-p1.x)/6, c2y=p2.y-(p3.y-p1.y)/6;
+    d+=` C ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2.x} ${p2.y}`;
+  }
+  return d;
+}
+
+const PARKED='#717581', PARKED_S='#4A4D55', PARKED_G='#AEB2BB';
+const EGO='#ED7A2B', EGO_S='#BE5C18', EGO_G='#FFE6CC';
+const MARK='#E9E9E4', SIDEWALK='#565A63';
+
+function buildScene(m){
+  let s = `<rect x="0" y="0" width="600" height="380" fill="#2F3138"/>`;
+  if(m.type==='parallel'){
+    if(m.curb==='bottom'){
+      s+=`<rect x="0" y="322" width="600" height="58" fill="${SIDEWALK}"/>`;
+      s+=`<line x1="0" y1="322" x2="600" y2="322" stroke="${MARK}" stroke-width="3"/>`;
+      s+=`<line x1="0" y1="58" x2="600" y2="58" stroke="${MARK}" stroke-width="2" stroke-dasharray="26 22" opacity="0.4"/>`;
+    }else{
+      s+=`<rect x="0" y="0" width="600" height="58" fill="${SIDEWALK}"/>`;
+      s+=`<line x1="0" y1="58" x2="600" y2="58" stroke="${MARK}" stroke-width="3"/>`;
+      s+=`<line x1="0" y1="322" x2="600" y2="322" stroke="${MARK}" stroke-width="2" stroke-dasharray="26 22" opacity="0.4"/>`;
+    }
+  }else{
+    s+=`<line x1="0" y1="150" x2="600" y2="150" stroke="${MARK}" stroke-width="3"/>`;
+    [156,252,348,444].forEach(x=>{ s+=`<line x1="${x}" y1="150" x2="${x}" y2="330" stroke="${MARK}" stroke-width="2.5" opacity="0.85"/>`; });
+    s+=`<line x1="0" y1="78" x2="600" y2="78" stroke="${MARK}" stroke-width="2" stroke-dasharray="26 22" opacity="0.4"/>`;
+  }
+  m.parked.forEach(p=>{ s+=`<g transform="translate(${p.x} ${p.y}) rotate(${p.a})">${carInner(PARKED,PARKED_S,PARKED_G)}</g>`; });
+  const t=m.poses[m.poses.length-1];
+  s+=`<g transform="translate(${t.x} ${t.y}) rotate(${t.a})"><rect x="-60" y="-24" width="120" height="48" rx="13" fill="none" stroke="#F2A24E" stroke-width="2.5" stroke-dasharray="7 7" opacity="0.8"/></g>`;
+  s+=`<path d="${smoothPath(m.poses)}" fill="none" stroke="#F2A24E" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity="0.95"/>`;
+  s+=`<g id="ego">${carInner(EGO,EGO_S,EGO_G)}</g>`;
+  return s;
+}
+
+const MANEUVERS={
+  cd:{ label:"Créneau · côté droit", type:"parallel", curb:"bottom",
+    hint:"Place sur la droite, le long du trottoir. On recule en braquant à droite, puis on contre-braque à gauche.",
+    parked:[{x:130,y:288,a:0},{x:470,y:288,a:0}],
+    poses:[{x:455,y:215,a:0},{x:380,y:250,a:-22},{x:320,y:280,a:-12},{x:300,y:288,a:0}],
+    steps:[
+      {t:"Se placer parallèle",d:"À côté de la voiture de devant, 50 cm–1 m d'écart. Les arrières alignés (rétroviseurs à la même hauteur).",w:"Roues droites"},
+      {t:"Reculer puis braquer",d:"Recule doucement. Quand le feu arrière de la voiture de devant arrive dans ta vitre arrière droite : braque vite.",w:"À fond à droite ↻"},
+      {t:"Contre-braquer",d:"Vers 45°, quand le phare de la voiture de derrière apparaît dans ton rétroviseur gauche : redresse, puis braque à gauche pour rentrer l'arrière.",w:"À fond à gauche ↺"},
+      {t:"Se centrer",d:"Redresse, ajuste en avançant/reculant, et finis roues droites.",w:"Roues droites"}
+    ]},
+  cg:{ label:"Créneau · côté gauche", type:"parallel", curb:"top",
+    hint:"Place sur la gauche (rue à sens unique). C'est le miroir : on braque d'abord à gauche, on surveille à droite.",
+    parked:[{x:130,y:92,a:0},{x:470,y:92,a:0}],
+    poses:[{x:455,y:165,a:0},{x:380,y:130,a:22},{x:320,y:100,a:12},{x:300,y:92,a:0}],
+    steps:[
+      {t:"Se placer parallèle",d:"À côté de la voiture de devant, 50 cm–1 m d'écart. Les arrières alignés.",w:"Roues droites"},
+      {t:"Reculer puis braquer",d:"Recule doucement. Quand le feu arrière de la voiture de devant arrive dans ta vitre arrière gauche : braque vite.",w:"À fond à gauche ↺"},
+      {t:"Contre-braquer",d:"Vers 45°, quand le phare de la voiture de derrière apparaît dans ton rétroviseur droit : redresse, puis braque à droite pour rentrer l'arrière.",w:"À fond à droite ↻"},
+      {t:"Se centrer",d:"Redresse, ajuste, et finis roues droites.",w:"Roues droites"}
+    ]},
+  ba:{ label:"Bataille · arrière", type:"bays",
+    hint:"Place perpendiculaire, prise en marche arrière. Plus technique à l'entrée, mais on ressort en marche avant : plus sûr.",
+    parked:[{x:204,y:212,a:270},{x:396,y:212,a:270}],
+    poses:[{x:230,y:105,a:180},{x:300,y:112,a:235},{x:300,y:170,a:262},{x:300,y:212,a:270}],
+    steps:[
+      {t:"Dépasser et se décaler",d:"Longe la rangée, dépasse la place vide d'environ une longueur de voiture (environ 4 m), en te décalant du côté opposé pour t'ouvrir de l'angle.",w:"Roues droites"},
+      {t:"Braquer et reculer",d:"Quand la ligne de la place apparaît dans ta vitre arrière : braque à fond vers la place et recule doucement.",w:"À fond, côté place"},
+      {t:"Aligner",d:"Surveille les deux rétroviseurs pour rester centrée entre les lignes.",w:"Ajuster"},
+      {t:"Au fond, bien droit",d:"Redresse, recule droit jusqu'au fond en gardant ~50 cm derrière.",w:"Roues droites"}
+    ]},
+  bv:{ label:"Bataille · avant", type:"bays",
+    hint:"Place perpendiculaire, prise en marche avant. La plus simple à réussir — mais on ressort en marche arrière.",
+    parked:[{x:204,y:212,a:270},{x:396,y:212,a:270}],
+    poses:[{x:170,y:100,a:0},{x:250,y:140,a:45},{x:290,y:180,a:75},{x:300,y:212,a:90}],
+    steps:[
+      {t:"Approcher large",d:"Décale-toi du côté opposé de l'allée pour avoir le bon angle, puis avance lentement.",w:"Roues droites"},
+      {t:"Tourner dans la place",d:"Quand la 1re ligne de la place arrive à hauteur de ton épaule : braque franchement vers la place.",w:"Vers la place"},
+      {t:"Entrer",d:"Vise le centre entre les deux lignes en avançant doucement.",w:"Ajuster"},
+      {t:"Se centrer",d:"Redresse, avance droit, ~50 cm devant. (Sortie en marche arrière, prudence.)",w:"Roues droites"}
+    ]}
+};
+
+const svg=document.getElementById('svg'), dotsEl=document.getElementById('dots');
+let cur=null, ego=null, poses=[], idx=0, pose={x:0,y:0,a:0}, raf=null, playToken=0;
+
+function setPose(p){ pose={x:p.x,y:p.y,a:p.a}; ego.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.a})`); }
+
+function tween(to,dur,done){
+  cancelAnimationFrame(raf);
+  if(reduce||dur===0){ setPose(to); done&&done(); return; }
+  const from={...pose}, t0=performance.now();
+  (function frame(now){
+    let k=Math.min(1,(now-t0)/dur);
+    const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    setPose({x:from.x+(to.x-from.x)*e, y:from.y+(to.y-from.y)*e, a:from.a+(to.a-from.a)*e});
+    if(k<1) raf=requestAnimationFrame(frame); else done&&done();
+  })(performance.now());
+}
+
+function markActive(i){
+  idx=i;
+  document.querySelectorAll('.step').forEach((el,j)=>el.classList.toggle('active',j===i));
+  [...dotsEl.children].forEach((d,j)=>d.classList.toggle('on',j===i));
+}
+
+function goTo(i){ playToken++; i=Math.max(0,Math.min(poses.length-1,i)); markActive(i); tween(poses[i],850); }
+
+function startPlay(){
+  const token=++playToken;
+  markActive(0); setPose(poses[0]);
+  let i=0;
+  const advance=()=>{
+    if(token!==playToken) return;
+    i++;
+    if(i>=poses.length) return;
+    markActive(i);
+    tween(poses[i],1100,()=>{ if(token===playToken) setTimeout(advance,420); });
+  };
+  setTimeout(advance,360);
+}
+
+function render(key){
+  const m=MANEUVERS[key]; cur=key; poses=m.poses;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.k===key));
+  svg.innerHTML=buildScene(m);
+  ego=svg.querySelector('#ego');
+  document.getElementById('m-name').textContent=m.label.replace('·','–');
+  document.getElementById('m-hint').textContent=m.hint;
+  document.getElementById('svgdesc').textContent=m.label+' : '+m.hint;
+  const sc=document.getElementById('steps'); sc.innerHTML='';
+  m.steps.forEach((st,i)=>{
+    const b=document.createElement('button');
+    b.className='step'; b.type='button';
+    b.innerHTML=`<span class="num">${i+1}</span><span><h3>${st.t}</h3><p>${st.d}</p><span class="wheel">Volant : ${st.w}</span></span>`;
+    b.addEventListener('click',()=>goTo(i));
+    sc.appendChild(b);
+  });
+  dotsEl.innerHTML=m.poses.map(()=>'<span class="dot"></span>').join('');
+  playToken++;
+  markActive(0); setPose(poses[0]);
+}
+
+const tabsEl=document.getElementById('tabs');
+Object.keys(MANEUVERS).forEach((k,i)=>{
+  const b=document.createElement('button');
+  b.className='tab'; b.type='button'; b.dataset.k=k; b.setAttribute('role','tab');
+  b.setAttribute('aria-selected', i===0); b.textContent=MANEUVERS[k].label;
+  b.addEventListener('click',()=>render(k));
+  tabsEl.appendChild(b);
+});
+
+document.getElementById('play').addEventListener('click',startPlay);
+document.getElementById('reset').addEventListener('click',()=>{playToken++;goTo(0);});
+document.getElementById('prev').addEventListener('click',()=>goTo(idx-1));
+document.getElementById('next').addEventListener('click',()=>goTo(idx+1));
+
+render('cd');
+</script>
+</body>
+</html>
