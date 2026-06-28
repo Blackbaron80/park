@@ -147,42 +147,42 @@ const MANEUVERS={
   cd:{ label:"Créneau · côté droit", type:"parallel", curb:"bottom",
     hint:"Place sur la droite, le long du trottoir. On recule en braquant à droite, puis on contre-braque à gauche.",
     parked:[{x:130,y:288,a:0},{x:470,y:288,a:0}],
-    poses:[{x:455,y:215,a:0},{x:380,y:250,a:-22},{x:320,y:280,a:-12},{x:300,y:288,a:0}],
+    poses:[{x:470,y:215,a:0},{x:355,y:256,a:-34},{x:318,y:284,a:-7},{x:300,y:288,a:0}],
     steps:[
-      {t:"Se placer parallèle",d:"À côté de la voiture de devant, 50 cm–1 m d'écart. Les arrières alignés (rétroviseurs à la même hauteur).",w:"Roues droites"},
-      {t:"Reculer puis braquer",d:"Recule doucement. Quand le feu arrière de la voiture de devant arrive dans ta vitre arrière droite : braque vite.",w:"À fond à droite ↻"},
-      {t:"Contre-braquer",d:"Vers 45°, quand le phare de la voiture de derrière apparaît dans ton rétroviseur gauche : redresse, puis braque à gauche pour rentrer l'arrière.",w:"À fond à gauche ↺"},
-      {t:"Se centrer",d:"Redresse, ajuste en avançant/reculant, et finis roues droites.",w:"Roues droites"}
+      {t:"Se placer parallèle",d:"Mets-toi parallèle à la voiture de devant, à 50 cm–1 m, tes rétroviseurs alignés avec les siens.",w:"Roues droites"},
+      {t:"Reculer et braquer à droite",d:"Recule doucement ; dès que l'arrière de la voiture de devant arrive au milieu de ta lunette arrière, braque à fond à droite vers le trottoir.",w:"À fond à droite ↻"},
+      {t:"Contre-braquer à gauche",d:"Quand le feu arrière de la voiture de devant revient vers ta vitre avant, contre-braque (volant à gauche) pour redresser la Clio le long du trottoir.",w:"À fond à gauche ↺"},
+      {t:"Roues droites et centrer",d:"Remets les roues droites et ajuste en avançant ou reculant pour laisser un espace égal devant et derrière.",w:"Roues droites"}
     ]},
   cg:{ label:"Créneau · côté gauche", type:"parallel", curb:"top",
-    hint:"Place sur la gauche (rue à sens unique). C'est le miroir : on braque d'abord à gauche, on surveille à droite.",
+    hint:"Sur les voies à double sens, le créneau à gauche est interdit ; en sens unique, mêmes repères qu'à droite, inversés.",
     parked:[{x:130,y:92,a:0},{x:470,y:92,a:0}],
-    poses:[{x:455,y:165,a:0},{x:380,y:130,a:22},{x:320,y:100,a:12},{x:300,y:92,a:0}],
+    poses:[{x:470,y:165,a:0},{x:355,y:124,a:34},{x:318,y:96,a:7},{x:300,y:92,a:0}],
     steps:[
-      {t:"Se placer parallèle",d:"À côté de la voiture de devant, 50 cm–1 m d'écart. Les arrières alignés.",w:"Roues droites"},
-      {t:"Reculer puis braquer",d:"Recule doucement. Quand le feu arrière de la voiture de devant arrive dans ta vitre arrière gauche : braque vite.",w:"À fond à gauche ↺"},
-      {t:"Contre-braquer",d:"Vers 45°, quand le phare de la voiture de derrière apparaît dans ton rétroviseur droit : redresse, puis braque à droite pour rentrer l'arrière.",w:"À fond à droite ↻"},
-      {t:"Se centrer",d:"Redresse, ajuste, et finis roues droites.",w:"Roues droites"}
+      {t:"Se placer parallèle",d:"Mets-toi parallèle à la voiture de devant, à 50 cm–1 m, tes rétroviseurs alignés avec les siens.",w:"Roues droites"},
+      {t:"Reculer et braquer à gauche",d:"Recule doucement ; dès que l'arrière de la voiture de devant arrive au milieu de ta lunette arrière, braque à fond à gauche vers le trottoir.",w:"À fond à gauche ↺"},
+      {t:"Contre-braquer à droite",d:"Quand le feu arrière de la voiture de devant revient vers ta vitre avant, contre-braque (volant à droite) pour redresser la Clio le long du trottoir.",w:"À fond à droite ↻"},
+      {t:"Roues droites et centrer",d:"Remets les roues droites et ajuste en avançant ou reculant pour laisser un espace égal devant et derrière.",w:"Roues droites"}
     ]},
   ba:{ label:"Bataille · arrière", type:"bays",
     hint:"Place perpendiculaire, prise en marche arrière. Plus technique à l'entrée, mais on ressort en marche avant : plus sûr.",
     parked:[{x:204,y:212,a:270},{x:396,y:212,a:270}],
-    poses:[{x:230,y:105,a:180},{x:300,y:112,a:235},{x:300,y:170,a:262},{x:300,y:212,a:270}],
+    poses:[{x:210,y:100,a:180},{x:300,y:112,a:235},{x:300,y:170,a:262},{x:300,y:212,a:270}],
     steps:[
-      {t:"Dépasser et se décaler",d:"Longe la rangée, dépasse la place vide d'environ une longueur de voiture (environ 4 m), en te décalant du côté opposé pour t'ouvrir de l'angle.",w:"Roues droites"},
-      {t:"Braquer et reculer",d:"Quand la ligne de la place apparaît dans ta vitre arrière : braque à fond vers la place et recule doucement.",w:"À fond, côté place"},
-      {t:"Aligner",d:"Surveille les deux rétroviseurs pour rester centrée entre les lignes.",w:"Ajuster"},
-      {t:"Au fond, bien droit",d:"Redresse, recule droit jusqu'au fond en gardant ~50 cm derrière.",w:"Roues droites"}
+      {t:"Dépasser et se placer",d:"Clignotant. Longe les voitures garées et dépasse la place : arrête-toi au niveau du véhicule garé suivant, à environ 1,5 m de distance.",w:"Roues droites"},
+      {t:"Braquer et reculer",d:"Recule doucement ; dès que tu aperçois le phare du véhicule qui borde la place, braque à fond du côté de la place.",w:"À fond, côté place"},
+      {t:"Redresser dans l'axe",d:"Quand ta voiture est dans l'axe de la place, parallèle aux lignes, redresse les roues.",w:"Roues droites"},
+      {t:"Reculer au fond",d:"Continue en ligne droite jusqu'au fond de la place, centrée entre les lignes, puis serre le frein à main.",w:"Roues droites"}
     ]},
   bv:{ label:"Bataille · avant", type:"bays",
     hint:"Place perpendiculaire, prise en marche avant. La plus simple à réussir — mais on ressort en marche arrière.",
     parked:[{x:204,y:212,a:270},{x:396,y:212,a:270}],
-    poses:[{x:170,y:100,a:0},{x:250,y:140,a:45},{x:290,y:180,a:75},{x:300,y:212,a:90}],
+    poses:[{x:150,y:88,a:0},{x:256,y:116,a:40},{x:296,y:172,a:72},{x:300,y:212,a:90}],
     steps:[
-      {t:"Approcher large",d:"Décale-toi du côté opposé de l'allée pour avoir le bon angle, puis avance lentement.",w:"Roues droites"},
-      {t:"Tourner dans la place",d:"Quand la 1re ligne de la place arrive à hauteur de ton épaule : braque franchement vers la place.",w:"Vers la place"},
-      {t:"Entrer",d:"Vise le centre entre les deux lignes en avançant doucement.",w:"Ajuster"},
-      {t:"Se centrer",d:"Redresse, avance droit, ~50 cm devant. (Sortie en marche arrière, prudence.)",w:"Roues droites"}
+      {t:"Approcher en biais",d:"Clignotant. Décale-toi du côté opposé de l'allée pour avoir l'angle, et avance lentement vers la place.",w:"Roues droites"},
+      {t:"Braquer vers la place",d:"Au niveau du début de la place, braque vers la place en emmenant l'avant le plus loin possible dans sa largeur (pour que l'arrière n'accroche pas la voiture d'à côté).",w:"Vers la place"},
+      {t:"Se mettre parallèle",d:"Continue d'avancer en tournant pour te placer parallèle aux deux lignes.",w:"Ajuster"},
+      {t:"Redresser et centrer",d:"Une fois dans la place, redresse les roues et centre-toi entre les lignes. (La sortie se fera en marche arrière.)",w:"Roues droites"}
     ]}
 };
 
